@@ -230,16 +230,14 @@ export class DocumentClass extends dom.ParentNode {
     _options?: string | ElementCreationOptions,
   ): DOM.Element {
     switch (namespace) {
-      case "http://www.w3.org/1999/xhtml":
-        return this.createElement(qualifiedName);
-
       case "http://www.w3.org/2000/svg": {
         const element = new dom.SVGElement(qualifiedName);
         element[$ownerDocument] = this;
         return element;
       }
+
       default:
-        throw new DOMException("Not supported namespace");
+        return this.createElement(qualifiedName);
     }
   }
   createTextNode(data: string): DOM.Text {

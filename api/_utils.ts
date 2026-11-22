@@ -150,7 +150,8 @@ type Data = DocumentOrElementData | TextOrCommentData | DocumentData | HTMLTempl
 const namespaces = {
   html: "http://www.w3.org/1999/xhtml",
   svg: "http://www.w3.org/2000/svg",
-};
+  math: "http://www.w3.org/1998/Math/MathML",
+} as const;
 
 export function arrayToNode(
   data: DocumentOrElementData | HTMLTemplateElementData,
@@ -159,8 +160,11 @@ export function arrayToNode(
 ): DOM.Node {
   const [, nodeName, attributes, ...children] = data;
 
-  if (nodeName === "svg") {
-    namespace = "svg";
+  switch (nodeName) {
+    case "svg":
+    case "math":
+      namespace = nodeName
+      break
   }
 
   const element =
@@ -370,9 +374,7 @@ export function getElementsByName(
         search.push(child);
       }
 
-      if (child.tagName !== "SVG") {
-        getElementsByName(child.childNodes, name, search);
-      }
+      getElementsByName(child.childNodes, name, search);
     }
   }
 

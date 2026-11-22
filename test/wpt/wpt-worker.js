@@ -2,20 +2,11 @@ import { readFileSync } from "node:fs";
 import { parentPort, workerData } from "node:worker_threads";
 import { DOMParser } from "../../mod.ts";
 
-declare const setup: (options: { explicit_done: boolean }) => void;
-declare const done: () => void;
-declare const add_completion_callback: (
-  callback: (
-    tests: { name: string; status: number; message: string | null }[],
-    status: { status: number; message: string | null },
-  ) => void,
-) => void;
-
 await import("./testharness.js");
 setup({ explicit_done: true });
 
 add_completion_callback((tests, status) => {
-  parentPort!.postMessage({
+  parentPort.postMessage({
     status: { status: status.status, message: status.message },
     tests: tests.map(({ name, status, message }) => ({ name, status, message })),
   });

@@ -1,9 +1,9 @@
 import { resolve } from "node:path";
 import { Worker } from "node:worker_threads";
 
-export function runTest(file: string): Promise<unknown> {
+export function runTest(file) {
   return new Promise((resolveResult, reject) => {
-    const worker = new Worker(new URL("./wpt-worker.ts", import.meta.url), {
+    const worker = new Worker(new URL("./wpt-worker.js", import.meta.url), {
       workerData: resolve(file),
     });
 
