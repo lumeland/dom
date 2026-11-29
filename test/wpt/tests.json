@@ -1,0 +1,9 @@
+[
+  "wpt/html/dom/documents/dom-tree-accessors/document.title-01.html",
+  "wpt/html/dom/documents/dom-tree-accessors/document.title-02.xhtml",
+  "wpt/html/dom/documents/dom-tree-accessors/document.title-05.html",
+  "wpt/html/dom/documents/dom-tree-accessors/document.head-01.html",
+  "wpt/html/dom/elements/global-attributes/data_unicode_attr.html",
+  "wpt/html/dom/elements/global-attributes/dataset-enumeration.html",
+  "wpt/html/dom/elements/global-attributes/dataset-get.html"
+]

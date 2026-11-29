@@ -450,7 +450,7 @@ export function toDataAttrName(name: string, check = false): `data-${string}` {
   return `data-${name.replaceAll(DATASET_REGEX, "-$1").toLowerCase()}`;
 }
 
-const DATASET_PROP_REGEX = /(-\w)/g;
+const DATASET_PROP_REGEX = /(-[a-z])/g;
 export function toDataPropName(name: string): string {
   return name.slice(5).replaceAll(DATASET_PROP_REGEX, (match) => match.slice(1).toUpperCase());
 }
