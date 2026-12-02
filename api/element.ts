@@ -15,6 +15,7 @@ import {
   reactive,
   matches,
   $normalizeAttr,
+  $ownerDocument,
 } from "./_utils.ts";
 
 class ElementClass extends dom.ParentNode {
@@ -243,7 +244,7 @@ class ElementClass extends dom.ParentNode {
     throw new Error("to-do");
   }
   getHTML(_options?: GetHTMLOptions): string {
-    throw new Error("to-do");
+    return this.innerHTML;
   }
   hasAttribute(qualifiedName: string): boolean {
     qualifiedName = this[$normalizeAttr](qualifiedName);
@@ -253,16 +254,43 @@ class ElementClass extends dom.ParentNode {
     throw new Error("to-do");
   }
   hasAttributes(): boolean {
-    throw new Error("to-do");
+    return !!this.#attributes?.length;
   }
-  insertAdjacentElement(_where: InsertPosition, _element: DOM.Element): DOM.Element | null {
-    throw new Error("to-do");
+  insertAdjacentElement(where: InsertPosition, element: DOM.Element): DOM.Element | null {
+    switch (where) {
+      case "beforebegin":
+        this.before(element);
+        return element;
+      case "afterbegin":
+        this.prepend(element);
+        return element;
+      case "beforeend":
+        this.append(element);
+        return element;
+      case "afterend":
+        this.after(element);
+        return element;
+      default:
+        return null;
+    }
   }
   insertAdjacentHTML(_position: InsertPosition, _string: string): void {
     throw new Error("to-do");
   }
-  insertAdjacentText(_where: InsertPosition, _data: string): void {
-    throw new Error("to-do");
+  insertAdjacentText(where: InsertPosition, data: string): void {
+    const element = new dom.Text(data);
+    element[$ownerDocument] = this.ownerDocument;
+
+    switch (where) {
+      case "beforebegin":
+        return this.before(element);
+      case "afterbegin":
+        return this.prepend(element);
+      case "beforeend":
+        return this.append(element);
+      case "afterend":
+        return this.after(element);
+    }
   }
   matches(selectors: string): boolean {
     return matches(selectors, this);
@@ -307,11 +335,8 @@ class ElementClass extends dom.ParentNode {
   setAttributeNodeNS(_attr: Attr): Attr | null {
     throw new Error("to-do");
   }
-  setHTMLUnsafe(_html: string): void {
-    throw new Error("to-do");
-  }
-  setPointerCapture(_pointerId: number): void {
-    throw new Error("to-do");
+  setHTMLUnsafe(html: string): void {
+    this.innerHTML = html;
   }
   toggleAttribute(qualifiedName: string, force?: boolean): boolean {
     qualifiedName = this[$normalizeAttr](qualifiedName);
