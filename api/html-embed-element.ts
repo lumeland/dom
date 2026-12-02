@@ -2,7 +2,7 @@ import { $createClone } from "./_utils.ts";
 
 class HTMLEmbedElementClass extends dom.HTMLElement {
   constructor() {
-    super("HEAD");
+    super("EMBED");
   }
 
   [$createClone](): DOM.HTMLEmbedElement {

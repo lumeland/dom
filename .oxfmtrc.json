@@ -1,3 +1,3 @@
 {
-  "ignorePatterns": ["src/**", "wpt/**"]
+  "ignorePatterns": ["src/**", "wpt/**", "CHANGELOG.md"]
 }
