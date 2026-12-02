@@ -42,7 +42,7 @@ class HTMLElementClass extends dom.Element {
     }
   }
   get hidden(): boolean | "until-found" {
-    const value = this.getAttribute("draggable");
+    const value = this.getAttribute("hidden");
     if (value === "until-found") {
       return value;
     }

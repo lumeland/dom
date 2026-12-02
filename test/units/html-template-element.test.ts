@@ -251,3 +251,21 @@ describe("template element", () => {
     );
   });
 });
+
+describe("HTMLTemplateElement properties", () => {
+  it("reflects shadow-root properties independently", () => {
+    const template = new dom.HTMLTemplateElement(new dom.DocumentFragment());
+
+    template.shadowRootClonable = true;
+    template.shadowRootCustomElementRegistry = "registry";
+    template.shadowRootDelegatesFocus = true;
+    template.shadowRootMode = "open";
+    template.shadowRootSerializable = true;
+
+    expect(template.shadowRootClonable).toBe(true);
+    expect(template.shadowRootCustomElementRegistry).toBe("registry");
+    expect(template.shadowRootDelegatesFocus).toBe(true);
+    expect(template.shadowRootMode).toBe("open");
+    expect(template.shadowRootSerializable).toBe(true);
+  });
+});

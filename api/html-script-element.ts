@@ -49,7 +49,7 @@ class HTMLScriptElementClass extends dom.HTMLElement {
     return this.getAttribute("integrity") ?? "";
   }
   set integrity(value: string) {
-    this.setAttribute("integrity", "");
+    this.setAttribute("integrity", value);
   }
   get noModule(): boolean {
     return this.hasAttribute("nomodule");

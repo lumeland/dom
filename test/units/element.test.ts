@@ -79,4 +79,90 @@ describe("Element APIs", () => {
       expect(insertedText?.ownerDocument).toBe(document);
     },
   );
+
+  it.each([
+    ["afterbegin", "<b>new</b><i>old</i>"],
+    ["beforeend", "<i>old</i><b>new</b>"],
+  ] as const)("inserts HTML at %s", (position, expected) => {
+    const document = new dom.Document();
+    const element = document.createElement("div");
+    element.innerHTML = "<i>old</i>";
+
+    element.insertAdjacentHTML(position, "<b>new</b>");
+
+    expect(element.innerHTML).toBe(expected);
+  });
+
+  it.each([
+    ["beforebegin", "<b>new</b><span>target</span>"],
+    ["afterend", "<span>target</span><b>new</b>"],
+  ] as const)("inserts HTML at %s relative to the element", (position, expected) => {
+    const document = new dom.Document();
+    const parent = document.createElement("div");
+    const element = document.createElement("span");
+    element.textContent = "target";
+    parent.appendChild(element);
+
+    element.insertAdjacentHTML(position, "<b>new</b>");
+
+    expect(parent.innerHTML).toBe(expected);
+  });
+});
+
+describe("HTMLElement properties", () => {
+  it("reflects hidden independently of draggable", () => {
+    const element = new dom.HTMLElement("div");
+
+    element.hidden = true;
+    expect(element.hidden).toBe(true);
+    expect(element.hasAttribute("hidden")).toBe(true);
+    expect(element.draggable).toBe(false);
+
+    element.hidden = false;
+    expect(element.hidden).toBe(false);
+    expect(element.hasAttribute("hidden")).toBe(false);
+  });
+
+  it("reflects common string properties", () => {
+    const element = new dom.HTMLElement("div");
+
+    element.autocapitalize = "words";
+    element.lang = "en";
+    element.title = "Example";
+    element.contentEditable = "true";
+    element.enterKeyHint = "done";
+    element.inputMode = "numeric";
+
+    expect(element.autocapitalize).toBe("words");
+    expect(element.lang).toBe("en");
+    expect(element.title).toBe("Example");
+    expect(element.contentEditable).toBe("true");
+    expect(element.enterKeyHint).toBe("done");
+    expect(element.inputMode).toBe("numeric");
+  });
+
+  it("reflects boolean properties", () => {
+    const element = new dom.HTMLElement("div");
+
+    element.inert = true;
+    element.autofocus = true;
+    expect(element.inert).toBe(true);
+    expect(element.autofocus).toBe(true);
+
+    element.inert = false;
+    element.autofocus = false;
+    expect(element.inert).toBe(false);
+    expect(element.autofocus).toBe(false);
+  });
+
+  it("uses the expected default tab index and reflects explicit values", () => {
+    const link = new dom.HTMLElement("a");
+    const div = new dom.HTMLElement("div");
+
+    expect(link.tabIndex).toBe(0);
+    expect(div.tabIndex).toBe(-1);
+
+    div.tabIndex = 3;
+    expect(div.tabIndex).toBe(3);
+  });
 });

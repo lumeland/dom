@@ -76,10 +76,10 @@ class HTMLTemplateElementClass extends dom.HTMLElement {
     }
   }
   get shadowRootCustomElementRegistry(): string {
-    return this.getAttribute("shadowrootclonable") ?? "";
+    return this.getAttribute("shadowrootcustomelementregistry") ?? "";
   }
   set shadowRootCustomElementRegistry(value: string) {
-    this.setAttribute("shadowrootclonable", value);
+    this.setAttribute("shadowrootcustomelementregistry", value);
   }
   get shadowRootDelegatesFocus(): boolean {
     return this.hasAttribute("shadowrootdelegatesfocus");
