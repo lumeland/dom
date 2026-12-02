@@ -163,8 +163,8 @@ export function arrayToNode(
   switch (nodeName) {
     case "svg":
     case "math":
-      namespace = nodeName
-      break
+      namespace = nodeName;
+      break;
   }
 
   const element =
@@ -349,13 +349,13 @@ function escapeString(string: string): string {
     .replaceAll('"', "&quot;");
 }
 
-export function getElementsByTagNameWildcard(
+export function getElementsByTagNameWildcard<T extends DOM.Element = DOM.Element>(
   nodeList: DOM.NodeList,
-  search: DOM.HTMLCollection,
-): DOM.HTMLCollection {
+  search: DOM.HTMLCollection<T>,
+): DOM.HTMLCollection<T> {
   for (const child of nodeList) {
     if (isElement(child)) {
-      search.push(child);
+      search.push(child as T);
       getElementsByTagNameWildcard(child.childNodes, search);
     }
   }
@@ -363,15 +363,15 @@ export function getElementsByTagNameWildcard(
   return search;
 }
 
-export function getElementsByName(
+export function getElementsByName<T extends DOM.Element = DOM.Element>(
   nodeList: DOM.NodeList,
   name: string,
-  search: DOM.HTMLCollection,
-): DOM.HTMLCollection {
+  search: DOM.HTMLCollection<T>,
+): DOM.HTMLCollection<T> {
   for (const child of nodeList) {
     if (isElement(child)) {
       if (child.getAttribute("name") === name) {
-        search.push(child);
+        search.push(child as T);
       }
 
       getElementsByName(child.childNodes, name, search);
@@ -381,15 +381,15 @@ export function getElementsByName(
   return search;
 }
 
-export function getElementsByTagName(
+export function getElementsByTagName<T extends DOM.Element = DOM.Element>(
   nodeList: DOM.NodeList,
   tagName: string,
-  search: DOM.HTMLCollection,
-): DOM.HTMLCollection {
+  search: DOM.HTMLCollection<T>,
+): DOM.HTMLCollection<T> {
   for (const child of nodeList) {
     if (isElement(child)) {
       if (child.tagName === tagName) {
-        search.push(child);
+        search.push(child as T);
       }
 
       getElementsByTagName(child.childNodes, tagName, search);
@@ -416,16 +416,16 @@ export function getElementById(nodeList: DOM.NodeList, id: string): DOM.HTMLElem
   return null;
 }
 
-export function getElementsByClassName(
+export function getElementsByClassName<T extends DOM.Element = DOM.Element>(
   nodeList: DOM.NodeList,
   classNames: string[],
-  search: DOM.HTMLCollection,
-): DOM.HTMLCollection {
+  search: DOM.HTMLCollection<T>,
+): DOM.HTMLCollection<T> {
   for (const child of nodeList) {
     if (isElement(child)) {
       if (child.hasAttribute("class")) {
         if (classNames.every((className) => child.classList.contains(className))) {
-          search.push(child);
+          search.push(child as T);
         }
       }
 

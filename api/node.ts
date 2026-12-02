@@ -162,14 +162,7 @@ class NodeClass extends EventTarget {
     let out = "";
 
     for (const child of this.childNodes) {
-      switch (child.nodeType) {
-        case NodeTypes.TEXT_NODE:
-          out += child.nodeValue;
-          break;
-        case NodeTypes.ELEMENT_NODE:
-          out += child.textContent;
-          break;
-      }
+      out += child.textContent;
     }
 
     return out;

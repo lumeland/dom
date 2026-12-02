@@ -20,9 +20,6 @@ class DocumentTypeClass extends dom.Node {
   get name(): string {
     return this.#qualifiedName;
   }
-  get ownerDocument(): DOM.Document {
-    throw new Error("to-do");
-  }
   get publicId(): string {
     return this.#publicId;
   }

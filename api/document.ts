@@ -55,17 +55,17 @@ export class DocumentClass extends dom.ParentNode {
   get URL(): string {
     throw new Error("to-do");
   }
-  get all(): HTMLAllCollection {
-    throw new Error("to-do");
+  get all(): DOM.HTMLCollection {
+    return this.getElementsByTagName("*");
   }
   get anchors(): DOM.HTMLCollection<DOM.HTMLAnchorElement> {
     throw new Error("to-do");
   }
   get applets(): DOM.HTMLCollection {
-    throw new Error("to-do");
+    return new dom.HTMLCollection();
   }
   get characterSet(): string {
-    throw new Error("to-do");
+    return "UTF-8";
   }
   get charset(): string {
     throw new Error("to-do");
@@ -77,7 +77,7 @@ export class DocumentClass extends dom.ParentNode {
     return "text/html";
   }
   get currentScript(): HTMLOrSVGScriptElement | null {
-    throw new Error("to-do");
+    return null;
   }
   get doctype(): DOM.DocumentType | null {
     return (
@@ -92,13 +92,13 @@ export class DocumentClass extends dom.ParentNode {
     ) as DOM.HTMLElement;
   }
   get documentURI(): string {
-    throw new Error("to-do");
+    return this.URL;
   }
   get embeds(): DOM.HTMLCollection<DOM.HTMLEmbedElement> {
-    throw new Error("to-do");
+    return this.getElementsByTagName("embed");
   }
   get forms(): DOM.HTMLCollection<DOM.HTMLFormElement> {
-    throw new Error("to-do");
+    return this.getElementsByTagName("form");
   }
   get head(): DOM.HTMLHeadElement | null {
     return (
@@ -118,22 +118,30 @@ export class DocumentClass extends dom.ParentNode {
     throw new Error("to-do");
   }
   get hidden(): boolean {
-    throw new Error("to-do");
+    return false;
   }
   get images(): DOM.HTMLCollection<DOM.HTMLImageElement> {
-    throw new Error("to-do");
+    return this.getElementsByTagName("img");
   }
   get implementation(): DOM.DOMImplementation {
     return this.#implementation || (this.#implementation = new dom.DOMImplementation());
   }
   get inputEncoding(): string {
-    throw new Error("to-do");
+    return this.characterSet;
   }
   get lastModified(): string {
-    throw new Error("to-do");
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = (now.getMonth() + 1).toFixed().padStart(2, "0");
+    const day = now.getDate().toFixed().padStart(2, "0");
+    const hours = now.getHours().toFixed().padStart(2, "0");
+    const minutes = now.getMinutes().toFixed().padStart(2, "0");
+    const seconds = now.getSeconds().toFixed().padStart(2, "0");
+
+    return `${month}-${day}-${year} ${hours}:${minutes}:${seconds}`;
   }
   get links(): DOM.HTMLCollection<DOM.HTMLAnchorElement> {
-    throw new Error("to-do");
+    return this.getElementsByTagName("a");
   }
   get location(): Location {
     throw new Error("to-do");
@@ -142,19 +150,21 @@ export class DocumentClass extends dom.ParentNode {
     throw new Error("to-do");
   }
   get pictureInPictureEnabled(): boolean {
-    throw new Error("to-do");
+    return false;
   }
   get plugins(): DOM.HTMLCollection<DOM.HTMLEmbedElement> {
-    throw new Error("to-do");
+    return this.embeds;
   }
   get rootElement(): SVGSVGElement | null {
     throw new Error("to-do");
   }
   get scripts(): DOM.HTMLCollection<DOM.HTMLScriptElement> {
-    throw new Error("to-do");
+    return this.getElementsByTagName("script");
   }
-  createAttribute(_localName: string): DOM.Attr {
-    throw new Error("to-do");
+  createAttribute(localName: string): DOM.Attr {
+    const attr = new dom.Attr(localName);
+    attr[$ownerDocument] = this;
+    return attr;
   }
   createAttributeNS(_namespace: string | null, _qualifiedName: string): DOM.Attr {
     throw new Error("to-do");
@@ -248,17 +258,23 @@ export class DocumentClass extends dom.ParentNode {
   getElementById(elementId: string): DOM.HTMLElement | null {
     return getElementById(this.childNodes, elementId);
   }
-  getElementsByClassName(classNames: string): DOM.HTMLCollection<DOM.Element> {
+  getElementsByClassName<T extends DOM.Element = DOM.Element>(
+    classNames: string,
+  ): DOM.HTMLCollection<T> {
     return getElementsByClassName(
       this.childNodes,
       classNames.trim().split(/\s+/),
       new dom.HTMLCollection(),
     );
   }
-  getElementsByName(elementName: string): DOM.HTMLCollection<DOM.Element> {
+  getElementsByName<T extends DOM.Element = DOM.Element>(
+    elementName: string,
+  ): DOM.HTMLCollection<T> {
     return getElementsByName(this.childNodes, elementName, new dom.HTMLCollection());
   }
-  getElementsByTagName(qualifiedName: string): DOM.HTMLCollection<DOM.Element> {
+  getElementsByTagName<T extends DOM.Element = DOM.Element>(
+    qualifiedName: string,
+  ): DOM.HTMLCollection<T> {
     if (qualifiedName === "*") {
       return getElementsByTagNameWildcard(this.childNodes, new dom.HTMLCollection());
     }
@@ -273,9 +289,6 @@ export class DocumentClass extends dom.ParentNode {
     _namespace: string | null,
     _localName: string,
   ): DOM.HTMLCollection<DOM.Element> {
-    throw new Error("to-do");
-  }
-  get textContent(): null {
     throw new Error("to-do");
   }
 }

@@ -3,7 +3,10 @@ import { DOMParser } from "../../mod.ts";
 
 describe("Select", () => {
   it("New parsing rules", () => {
-    const dom = new DOMParser().parseFromString(`<script>console.log("foo");</script>`, "text/html");
+    const dom = new DOMParser().parseFromString(
+      `<script>console.log("foo");</script>`,
+      "text/html",
+    );
     const script = dom.querySelector<DOM.HTMLScriptElement>("script")!;
 
     expect(script.tagName).toBe("SCRIPT");
