@@ -22,64 +22,68 @@ class HTMLFormElementClass extends dom.HTMLElement {
     throw new Error("to-do");
   }
   get acceptCharset(): string {
-    throw new Error("to-do");
+    return this.getAttribute("accept-charset") ?? "";
   }
   set acceptCharset(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("accept-charset", value);
   }
   get action(): string {
-    throw new Error("to-do");
+    return this.getAttribute("action") ?? "";
   }
   set action(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("action", value);
   }
   get autocomplete(): AutoFillBase {
-    throw new Error("to-do");
+    return (this.getAttribute("autocomplete") as AutoFillBase) ?? "on";
   }
   set autocomplete(value: AutoFillBase) {
-    throw new Error("to-do");
+    this.setAttribute("autocomplete", value);
   }
   get encoding(): string {
-    throw new Error("to-do");
+    return this.enctype;
   }
   set encoding(value: string) {
-    throw new Error("to-do");
+    this.enctype = value;
   }
   get enctype(): string {
-    throw new Error("to-do");
+    return this.getAttribute("enctype") ?? "";
   }
   set enctype(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("enctype", value);
   }
   get method(): string {
-    throw new Error("to-do");
+    return this.getAttribute("method")?.toLowerCase() ?? "get";
   }
   set method(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("method", value.toLowerCase());
   }
   get name(): string {
-    throw new Error("to-do");
+    return this.getAttribute("name") ?? "";
   }
   set name(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("name", value);
   }
   get noValidate(): boolean {
-    throw new Error("to-do");
+    return this.hasAttribute("novalidate");
   }
   set noValidate(value: boolean) {
-    throw new Error("to-do");
+    if (value) {
+      this.setAttribute("novalidate", "");
+    } else {
+      this.removeAttribute("novalidate");
+    }
   }
   get rel(): string {
-    throw new Error("to-do");
+    return this.getAttribute("rel") ?? "";
   }
   set rel(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("rel", value);
   }
   get target(): string {
-    throw new Error("to-do");
+    return this.getAttribute("target") ?? "";
   }
   set target(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("target", value);
   }
 }
 

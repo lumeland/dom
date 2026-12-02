@@ -101,6 +101,22 @@ export function matches(query: string, element: DOM.Element) {
   }
 }
 
+export type Decoding = "async" | "sync" | "auto";
+export type FetchPriority = "high" | "low" | "auto";
+
+export const zeroDefaultTabIndex = new Set([
+  "a",
+  "area",
+  "button",
+  "frame",
+  "iframe",
+  "input",
+  "object",
+  "select",
+  "textarea",
+  "summary",
+]);
+
 const voidElements = new Set([
   "area",
   "base",

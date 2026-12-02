@@ -66,34 +66,46 @@ class HTMLTemplateElementClass extends dom.HTMLElement {
   }
 
   get shadowRootClonable(): boolean {
-    throw new Error("to-do");
+    return this.hasAttribute("shadowrootclonable");
   }
   set shadowRootClonable(value: boolean) {
-    throw new Error("to-do");
+    if (value) {
+      this.setAttribute("shadowrootclonable", "");
+    } else {
+      this.removeAttribute("shadowrootclonable");
+    }
   }
   get shadowRootCustomElementRegistry(): string {
-    throw new Error("to-do");
+    return this.getAttribute("shadowrootclonable") ?? "";
   }
   set shadowRootCustomElementRegistry(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("shadowrootclonable", value);
   }
   get shadowRootDelegatesFocus(): boolean {
-    throw new Error("to-do");
+    return this.hasAttribute("shadowrootdelegatesfocus");
   }
   set shadowRootDelegatesFocus(value: boolean) {
-    throw new Error("to-do");
+    if (value) {
+      this.setAttribute("shadowrootdelegatesfocus", "");
+    } else {
+      this.removeAttribute("shadowrootdelegatesfocus");
+    }
   }
   get shadowRootMode(): string {
-    throw new Error("to-do");
+    return this.getAttribute("shadowrootmode") ?? "";
   }
   set shadowRootMode(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("shadowrootmode", value);
   }
   get shadowRootSerializable(): boolean {
-    throw new Error("to-do");
+    return this.hasAttribute("shadowrootserializable");
   }
   set shadowRootSerializable(value: boolean) {
-    throw new Error("to-do");
+    if (value) {
+      this.setAttribute("shadowrootserializable", "");
+    } else {
+      this.removeAttribute("shadowrootserializable");
+    }
   }
 }
 

@@ -16,16 +16,16 @@ class HTMLEmbedElementClass extends dom.HTMLElement {
     throw new Error("to-do");
   }
   get src(): string {
-    throw new Error("to-do");
+    return this.getAttribute("src") ?? "";
   }
   set src(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("src", value);
   }
   get type(): string {
-    throw new Error("to-do");
+    return this.getAttribute("type") ?? "";
   }
   set type(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("type", value);
   }
   get width(): string {
     throw new Error("to-do");

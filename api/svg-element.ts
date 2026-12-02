@@ -1,4 +1,10 @@
-import { $createClone, $normalizeAttr, toDataAttrName, toDataPropName } from "./_utils.ts";
+import {
+  $createClone,
+  $normalizeAttr,
+  toDataAttrName,
+  toDataPropName,
+  zeroDefaultTabIndex,
+} from "./_utils.ts";
 
 class SVGElementClass extends dom.Element {
   #dataset: Record<string, string | undefined> | null = null;
@@ -73,10 +79,14 @@ class SVGElementClass extends dom.Element {
     throw new Error("to-do");
   }
   get autofocus(): boolean {
-    throw new Error("to-do");
+    return this.hasAttribute("autofocus");
   }
   set autofocus(value: boolean) {
-    throw new Error("to-do");
+    if (value) {
+      this.setAttribute("autofocus", "");
+    } else {
+      this.removeAttribute("autofocus");
+    }
   }
   get nonce(): string {
     throw new Error("to-do");
@@ -85,10 +95,15 @@ class SVGElementClass extends dom.Element {
     throw new Error("to-do");
   }
   get tabIndex(): number {
-    throw new Error("to-do");
+    const attr = this.getAttribute("tabindex");
+    if (attr) {
+      return parseInt(attr, 10);
+    }
+
+    return zeroDefaultTabIndex.has(this.localName) ? 0 : -1;
   }
   set tabIndex(value: number) {
-    throw new Error("to-do");
+    this.setAttribute("tabindex", String(value));
   }
   get style(): CSSStyleDeclaration {
     throw new Error("to-do");

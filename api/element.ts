@@ -256,8 +256,8 @@ class ElementClass extends dom.ParentNode {
   hasAttributes(): boolean {
     return !!this.#attributes?.length;
   }
-  insertAdjacentElement(where: InsertPosition, element: DOM.Element): DOM.Element | null {
-    switch (where) {
+  insertAdjacentElement(position: InsertPosition, element: DOM.Element): DOM.Element | null {
+    switch (position) {
       case "beforebegin":
         this.before(element);
         return element;
@@ -274,14 +274,26 @@ class ElementClass extends dom.ParentNode {
         return null;
     }
   }
-  insertAdjacentHTML(_position: InsertPosition, _string: string): void {
-    throw new Error("to-do");
+  insertAdjacentHTML(position: InsertPosition, string: string): void {
+    const parsed = JSON.parse(parseFrag(string, this.localName));
+    const nodes = arrayToNode(parsed, this.ownerDocument!).childNodes[0].childNodes;
+
+    switch (position) {
+      case "beforebegin":
+        return this.before(...nodes);
+      case "afterbegin":
+        return this.prepend(...nodes);
+      case "beforeend":
+        return this.append(...nodes);
+      case "afterend":
+        return this.after(...nodes);
+    }
   }
-  insertAdjacentText(where: InsertPosition, data: string): void {
+  insertAdjacentText(position: InsertPosition, data: string): void {
     const element = new dom.Text(data);
     element[$ownerDocument] = this.ownerDocument;
 
-    switch (where) {
+    switch (position) {
       case "beforebegin":
         return this.before(element);
       case "afterbegin":

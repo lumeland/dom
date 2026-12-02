@@ -1,4 +1,4 @@
-import { $createClone } from "./_utils.ts";
+import { $createClone, Decoding, FetchPriority } from "./_utils.ts";
 
 class HTMLImageElementClass extends dom.HTMLElement {
   constructor() {
@@ -28,10 +28,10 @@ class HTMLImageElementClass extends dom.HTMLElement {
     throw new Error("to-do");
   }
   get alt(): string {
-    throw new Error("to-do");
+    return this.getAttribute("alt") ?? "";
   }
   set alt(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("alt", value);
   }
   get crossOrigin(): string | null {
     throw new Error("to-do");
@@ -39,17 +39,17 @@ class HTMLImageElementClass extends dom.HTMLElement {
   set crossOrigin(value: string | null) {
     throw new Error("to-do");
   }
-  get decoding(): "async" | "sync" | "auto" {
-    throw new Error("to-do");
+  get decoding(): Decoding {
+    return (this.getAttribute("decoding") as Decoding) ?? "auto";
   }
-  set decoding(value: "async" | "sync" | "auto") {
-    throw new Error("to-do");
+  set decoding(value: Decoding) {
+    this.setAttribute("decoding", value);
   }
-  get fetchPriority(): "high" | "low" | "auto" {
-    throw new Error("to-do");
+  get fetchPriority(): FetchPriority {
+    return (this.getAttribute("fetchpriority") as FetchPriority) ?? "auto";
   }
-  set fetchPriority(value: "high" | "low" | "auto") {
-    throw new Error("to-do");
+  set fetchPriority(value: FetchPriority) {
+    this.setAttribute("fetchpriority", value);
   }
   get height(): number {
     throw new Error("to-do");
@@ -63,35 +63,35 @@ class HTMLImageElementClass extends dom.HTMLElement {
   set isMap(value: boolean) {
     throw new Error("to-do");
   }
-  get loading(): "eager" | "lazy" {
-    throw new Error("to-do");
+  get loading(): Loading {
+    return (this.getAttribute("loading") as Loading) ?? "eager";
   }
-  set loading(value: "eager" | "lazy") {
-    throw new Error("to-do");
+  set loading(value: Loading) {
+    this.setAttribute("loading", value);
   }
   get referrerPolicy(): string {
-    throw new Error("to-do");
+    return this.getAttribute("referrerpolicy") ?? "";
   }
   set referrerPolicy(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("referrerpolicy", value);
   }
   get sizes(): string {
-    throw new Error("to-do");
+    return this.getAttribute("sizes") ?? "";
   }
   set sizes(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("sizes", value);
   }
   get src(): string {
-    throw new Error("to-do");
+    return this.getAttribute("src") ?? "";
   }
   set src(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("src", value);
   }
   get srcset(): string {
-    throw new Error("to-do");
+    return this.getAttribute("srcset") ?? "";
   }
   set srcset(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("srcset", value);
   }
   get useMap(): string {
     throw new Error("to-do");
@@ -103,9 +103,6 @@ class HTMLImageElementClass extends dom.HTMLElement {
     throw new Error("to-do");
   }
   set width(value: number) {
-    throw new Error("to-do");
-  }
-  decode(): Promise<void> {
     throw new Error("to-do");
   }
 }
@@ -120,3 +117,5 @@ declare global {
     HTMLImageElement: typeof HTMLImageElementClass;
   }
 }
+
+type Loading = "eager" | "lazy";

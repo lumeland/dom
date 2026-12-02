@@ -1,4 +1,4 @@
-import { $createClone, toDataAttrName, toDataPropName } from "./_utils.ts";
+import { $createClone, toDataAttrName, toDataPropName, zeroDefaultTabIndex } from "./_utils.ts";
 
 class HTMLElementClass extends dom.Element {
   #dataset: Record<string, string | undefined> | null = null;
@@ -14,10 +14,10 @@ class HTMLElementClass extends dom.Element {
     throw new Error("to-do");
   }
   get autocapitalize(): string {
-    throw new Error("to-do");
+    return this.getAttribute("autocapitalize") ?? "";
   }
   set autocapitalize(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("autocapitalize", value);
   }
   get autocorrect(): boolean {
     throw new Error("to-do");
@@ -32,22 +32,38 @@ class HTMLElementClass extends dom.Element {
     throw new Error("to-do");
   }
   get draggable(): boolean {
-    throw new Error("to-do");
+    return this.hasAttribute("draggable");
   }
   set draggable(value: boolean) {
-    throw new Error("to-do");
+    if (value) {
+      this.setAttribute("draggable", "");
+    } else {
+      this.removeAttribute("draggable");
+    }
   }
   get hidden(): boolean | "until-found" {
-    throw new Error("to-do");
+    const value = this.getAttribute("draggable");
+    if (value === "until-found") {
+      return value;
+    }
+    return value !== null;
   }
   set hidden(value: boolean | "until-found") {
-    throw new Error("to-do");
+    if (value) {
+      this.setAttribute("hidden", value === true ? "" : value);
+    } else {
+      this.removeAttribute("hidden");
+    }
   }
   get inert(): boolean {
-    throw new Error("to-do");
+    return this.hasAttribute("inert");
   }
   set inert(value: boolean) {
-    throw new Error("to-do");
+    if (value) {
+      this.setAttribute("inert", "");
+    } else {
+      this.removeAttribute("inert");
+    }
   }
   get innerText(): string {
     return this.textContent ?? "";
@@ -56,10 +72,10 @@ class HTMLElementClass extends dom.Element {
     this.textContent = value;
   }
   get lang(): string {
-    throw new Error("to-do");
+    return this.getAttribute("lang") ?? "";
   }
   set lang(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("lang", value);
   }
   get outerText(): string {
     throw new Error("to-do");
@@ -68,28 +84,32 @@ class HTMLElementClass extends dom.Element {
     throw new Error("to-do");
   }
   get popover(): string | null {
-    throw new Error("to-do");
+    return this.getAttribute("popover");
   }
   set popover(value: string | null) {
-    throw new Error("to-do");
+    if (value === null) {
+      this.removeAttribute("popover");
+    } else {
+      this.setAttribute("popover", value);
+    }
   }
   get spellcheck(): boolean {
-    throw new Error("to-do");
+    return this.getAttribute("spellcheck") !== "false";
   }
   set spellcheck(value: boolean) {
-    throw new Error("to-do");
+    this.setAttribute("spellcheck", value ? "true" : "false");
   }
   get title(): string {
-    throw new Error("to-do");
+    return this.getAttribute("title") ?? "";
   }
   set title(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("title", value);
   }
   get translate(): boolean {
-    throw new Error("to-do");
+    return this.getAttribute("translate") === "yes";
   }
   set translate(value: boolean) {
-    throw new Error("to-do");
+    this.setAttribute("translate", value ? "yes" : "no");
   }
   get writingSuggestions(): string {
     throw new Error("to-do");
@@ -152,10 +172,14 @@ class HTMLElementClass extends dom.Element {
   }
 
   get autofocus(): boolean {
-    throw new Error("to-do");
+    return this.hasAttribute("autofocus");
   }
   set autofocus(value: boolean) {
-    throw new Error("to-do");
+    if (value) {
+      this.setAttribute("autofocus", "");
+    } else {
+      this.removeAttribute("autofocus");
+    }
   }
   get nonce(): string {
     throw new Error("to-do");
@@ -164,28 +188,33 @@ class HTMLElementClass extends dom.Element {
     throw new Error("to-do");
   }
   get tabIndex(): number {
-    throw new Error("to-do");
+    const attr = this.getAttribute("tabindex");
+    if (attr) {
+      return parseInt(attr, 10);
+    }
+
+    return zeroDefaultTabIndex.has(this.localName) ? 0 : -1;
   }
   set tabIndex(value: number) {
-    throw new Error("to-do");
+    this.setAttribute("tabindex", String(value));
   }
   get contentEditable(): string {
-    throw new Error("to-do");
+    return this.getAttribute("contenteditable") ?? "false";
   }
   set contentEditable(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("contenteditable", value);
   }
   get enterKeyHint(): string {
-    throw new Error("to-do");
+    return this.getAttribute("enterkeyhint") ?? "";
   }
   set enterKeyHint(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("enterkeyhint", value);
   }
   get inputMode(): string {
-    throw new Error("to-do");
+    return this.getAttribute("inputmode") ?? "";
   }
   set inputMode(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("inputmode", value);
   }
 
   get style(): CSSStyleDeclaration {

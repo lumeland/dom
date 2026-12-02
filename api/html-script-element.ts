@@ -1,4 +1,4 @@
-import { $createClone } from "./_utils.ts";
+import { $createClone, FetchPriority } from "./_utils.ts";
 
 class HTMLScriptElementClass extends dom.HTMLElement {
   constructor() {
@@ -30,28 +30,26 @@ class HTMLScriptElementClass extends dom.HTMLElement {
     throw new Error("to-do");
   }
   get defer(): boolean {
-    throw new Error("to-do");
+    return this.hasAttribute("defer");
   }
   set defer(value: boolean) {
-    throw new Error("to-do");
+    if (value) {
+      this.setAttribute("defer", "");
+    } else {
+      this.removeAttribute("defer");
+    }
   }
-  get event(): string {
-    throw new Error("to-do");
+  get fetchPriority(): FetchPriority {
+    return (this.getAttribute("fetchpriority") as FetchPriority) ?? "auto";
   }
-  set event(value: string) {
-    throw new Error("to-do");
-  }
-  get fetchPriority(): "high" | "low" | "auto" {
-    throw new Error("to-do");
-  }
-  set fetchPriority(value: "high" | "low" | "auto") {
-    throw new Error("to-do");
+  set fetchPriority(value: FetchPriority) {
+    this.setAttribute("fetchpriority", value);
   }
   get integrity(): string {
-    throw new Error("to-do");
+    return this.getAttribute("integrity") ?? "";
   }
   set integrity(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("integrity", "");
   }
   get noModule(): boolean {
     return this.hasAttribute("nomodule");
