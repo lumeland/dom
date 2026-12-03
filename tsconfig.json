@@ -10,7 +10,8 @@
     "skipLibCheck": true,
     "outDir": "build",
     "rootDir": ".",
-    "declaration": true
+    "declaration": true,
+    "erasableSyntaxOnly": true
   },
   "exclude": ["build", "bench", "src", "test", "wasm", "package"]
 }

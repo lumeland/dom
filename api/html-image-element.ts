@@ -1,4 +1,4 @@
-import { $createClone, Decoding, FetchPriority } from "./_utils.ts";
+import { $createClone, type Decoding, type FetchPriority } from "./_utils.ts";
 
 class HTMLImageElementClass extends dom.HTMLElement {
   constructor() {

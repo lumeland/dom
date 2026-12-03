@@ -1,4 +1,4 @@
-import { $createClone, FetchPriority } from "./_utils.ts";
+import { $createClone, type FetchPriority } from "./_utils.ts";
 
 class HTMLScriptElementClass extends dom.HTMLElement {
   constructor() {
