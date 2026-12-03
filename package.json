@@ -23,6 +23,8 @@
     "bench": "pnpm bench:internal && pnpm bench:compare",
     "bench:internal": "node bench/internal.ts",
     "bench:compare": "node bench/compare.ts",
+    "lib:outdated": "cargo-outdated outdated",
+    "lib:update": "cargo update",
     "lint": "oxlint . --fix"
   },
   "dependencies": {
