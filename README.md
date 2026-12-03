@@ -15,7 +15,7 @@ This is a port of the [original project](https://github.com/b-fuze/deno-dom) cre
 ## Example
 
 ```typescript
-import { DOMParser } from "jsr:@b-fuze/deno-dom";
+import { DOMParser } from "@lumeland/dom";
 
 const doc = new DOMParser().parseFromString(
   `
