@@ -636,13 +636,13 @@ class ElementClass extends dom.ParentNode {
     }
   }
   get ariaHidden(): string | null {
-    return this.getAttribute("aria-hiden");
+    return this.getAttribute("aria-hidden");
   }
   set ariaHidden(value: string | null) {
     if (value === null) {
-      this.removeAttribute("aria-hiden");
+      this.removeAttribute("aria-hidden");
     } else {
-      this.setAttribute("aria-hiden", value);
+      this.setAttribute("aria-hidden", value);
     }
   }
   get ariaInvalid(): string | null {

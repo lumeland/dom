@@ -166,3 +166,70 @@ describe("HTMLElement properties", () => {
     expect(div.tabIndex).toBe(3);
   });
 });
+
+const reflectedAttributes = [
+  { property: "ariaAtomic", attribute: "aria-atomic" },
+  { property: "ariaAutoComplete", attribute: "aria-autocomplete" },
+  { property: "ariaBrailleLabel", attribute: "aria-braillelabel" },
+  { property: "ariaBrailleRoleDescription", attribute: "aria-brailleroledescription" },
+  { property: "ariaBusy", attribute: "aria-busy" },
+  { property: "ariaChecked", attribute: "aria-checked" },
+  { property: "ariaColCount", attribute: "aria-colcount" },
+  { property: "ariaColIndex", attribute: "aria-colindex" },
+  { property: "ariaColIndexText", attribute: "aria-colindextext" },
+  { property: "ariaColSpan", attribute: "aria-colspan" },
+  { property: "ariaCurrent", attribute: "aria-current" },
+  { property: "ariaDescription", attribute: "aria-description" },
+  { property: "ariaDisabled", attribute: "aria-disabled" },
+  { property: "ariaExpanded", attribute: "aria-expanded" },
+  { property: "ariaHasPopup", attribute: "aria-haspopup" },
+  { property: "ariaHidden", attribute: "aria-hidden" },
+  { property: "ariaInvalid", attribute: "aria-invalid" },
+  { property: "ariaKeyShortcuts", attribute: "aria-keyshortcuts" },
+  { property: "ariaLabel", attribute: "aria-label" },
+  { property: "ariaLevel", attribute: "aria-level" },
+  { property: "ariaLive", attribute: "aria-live" },
+  { property: "ariaModal", attribute: "aria-modal" },
+  { property: "ariaMultiLine", attribute: "aria-multiline" },
+  { property: "ariaMultiSelectable", attribute: "aria-multiselectable" },
+  { property: "ariaOrientation", attribute: "aria-orientation" },
+  { property: "ariaPlaceholder", attribute: "aria-placeholder" },
+  { property: "ariaPosInSet", attribute: "aria-posinset" },
+  { property: "ariaPressed", attribute: "aria-pressed" },
+  { property: "ariaReadOnly", attribute: "aria-readonly" },
+  { property: "ariaRelevant", attribute: "aria-relevant" },
+  { property: "ariaRequired", attribute: "aria-required" },
+  { property: "ariaRoleDescription", attribute: "aria-roledescription" },
+  { property: "ariaRowCount", attribute: "aria-rowcount" },
+  { property: "ariaRowIndex", attribute: "aria-rowindex" },
+  { property: "ariaRowIndexText", attribute: "aria-rowindextext" },
+  { property: "ariaRowSpan", attribute: "aria-rowspan" },
+  { property: "ariaSelected", attribute: "aria-selected" },
+  { property: "ariaSetSize", attribute: "aria-setsize" },
+  { property: "ariaSort", attribute: "aria-sort" },
+  { property: "ariaValueMax", attribute: "aria-valuemax" },
+  { property: "ariaValueMin", attribute: "aria-valuemin" },
+  { property: "ariaValueNow", attribute: "aria-valuenow" },
+  { property: "ariaValueText", attribute: "aria-valuetext" },
+  { property: "role", attribute: "role" },
+] as const;
+
+describe("ARIA attribute reflection", () => {
+  it.each(reflectedAttributes)(
+    "$property reflects to $attribute and removes it when set to null",
+    ({ property, attribute }) => {
+      const document = new dom.Document();
+      const element = document.createElement("div");
+
+      expect(Reflect.get(element, property)).toBeNull();
+
+      Reflect.set(element, property, "example");
+      expect(element.getAttribute(attribute)).toBe("example");
+      expect(Reflect.get(element, property)).toBe("example");
+
+      Reflect.set(element, property, null);
+      expect(element.hasAttribute(attribute)).toBe(false);
+      expect(Reflect.get(element, property)).toBeNull();
+    },
+  );
+});
