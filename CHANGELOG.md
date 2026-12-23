@@ -6,7 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 ### Added
-- Missing properties for links, collections and html elements
+- Basic implementation for HTMLAnchorElement.
+- Missing properties for collections and html elements.
 
 ## [1.1.0] - 2026-12-03
 ### Added

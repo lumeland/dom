@@ -227,6 +227,12 @@ export class DocumentClass extends dom.ParentNode {
         return element;
       }
 
+      case "A": {
+        const element = new dom.HTMLAnchorElement();
+        element[$ownerDocument] = this;
+        return element;
+      }
+
       default: {
         const element = new dom.HTMLElement(tagName);
         element[$ownerDocument] = this;

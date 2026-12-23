@@ -232,4 +232,26 @@ describe("ARIA attribute reflection", () => {
       expect(Reflect.get(element, property)).toBeNull();
     },
   );
+
+  it("reflects Element.slot", () => {
+    const element = new dom.HTMLElement("div");
+
+    expect(element.slot).toBe("");
+
+    element.slot = "header";
+    expect(element.slot).toBe("header");
+    expect(element.getAttribute("slot")).toBe("header");
+  });
+
+  it("reflects HTMLElement accessKey and dir", () => {
+    const element = new dom.HTMLElement("div");
+
+    element.accessKey = "k";
+    element.dir = "rtl";
+
+    expect(element.accessKey).toBe("k");
+    expect(element.getAttribute("accesskey")).toBe("k");
+    expect(element.dir).toBe("rtl");
+    expect(element.getAttribute("dir")).toBe("rtl");
+  });
 });
