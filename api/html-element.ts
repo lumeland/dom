@@ -8,10 +8,10 @@ class HTMLElementClass extends dom.Element {
   }
 
   get accessKey(): string {
-    throw new Error("to-do");
+    return this.getAttribute("accesskey") ?? "";
   }
   set accessKey(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("accesskey", value);
   }
   get autocapitalize(): string {
     return this.getAttribute("autocapitalize") ?? "";
@@ -26,10 +26,10 @@ class HTMLElementClass extends dom.Element {
     throw new Error("to-do");
   }
   get dir(): string {
-    throw new Error("to-do");
+    return this.getAttribute("dir") ?? "";
   }
   set dir(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("dir", value);
   }
   get draggable(): boolean {
     return this.hasAttribute("draggable");

@@ -82,52 +82,52 @@ class HTMLAnchorElementClass extends dom.HTMLElement {
     throw new Error("to-do");
   }
   set download(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("download", value);
   }
   get download(): string {
-    throw new Error("to-do");
+    return this.getAttribute("download") ?? "";
   }
   set hreflang(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("hreflang", value);
   }
   get hreflang(): string {
-    throw new Error("to-do");
+    return this.getAttribute("hreflang") ?? "";
   }
   set ping(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("ping", value);
   }
   get ping(): string {
-    throw new Error("to-do");
+    return this.getAttribute("ping") ?? "";
   }
   set referrerPolicy(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("referrerpolicy", value);
   }
   get referrerPolicy(): string {
-    throw new Error("to-do");
+    return this.getAttribute("referrerpolicy") ?? "";
   }
   set rel(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("rel", value);
   }
   get rel(): string {
-    throw new Error("to-do");
+    return this.getAttribute("rel") ?? "";
   }
   set target(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("target", value);
   }
   get target(): string {
-    throw new Error("to-do");
+    return this.getAttribute("target") ?? "";
   }
   set text(value: string) {
-    throw new Error("to-do");
+    this.textContent = value;
   }
   get text(): string {
-    throw new Error("to-do");
+    return this.textContent ?? "";
   }
   set type(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("type", value);
   }
   get type(): string {
-    throw new Error("to-do");
+    return this.getAttribute("type") ?? "";
   }
 }
 

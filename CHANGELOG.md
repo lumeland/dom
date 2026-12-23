@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+### Added
+- Missing properties for links, collections and html elements
+
 ## [1.1.0] - 2026-12-03
 ### Added
 - Aria properties.
@@ -26,5 +30,6 @@ First version after clonning [b-fuse/deno-dom v0.1.56](https://github.com/b-fuze
 - Update Rust dependencies to the latest version.
 - Simplify the code to output only the WASM version.
 
+[Unreleased]: https://github.com/lumeland/dom/compare/v1.1.0...HEAD
 [1.1.0]: https://github.com/lumeland/dom/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/lumeland/dom/releases/tag/v1.0.0

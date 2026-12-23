@@ -181,10 +181,10 @@ class ElementClass extends dom.ParentNode {
     this[$parentNode] = null;
   }
   get slot(): string {
-    throw new Error("to-do");
+    return this.getAttribute("slot") ?? "";
   }
   set slot(value: string) {
-    throw new Error("to-do");
+    this.setAttribute("slot", value);
   }
   get part(): DOMTokenList {
     throw new Error("to-do");

@@ -11,8 +11,8 @@ class HTMLCollectionClass<T extends DOM.Element = DOM.Element> extends Array<T> 
     return this[index] ?? null;
   }
 
-  namedItem(_name: string): T | null {
-    throw new Error("to-do");
+  namedItem(name: string): T | null {
+    return this.find((item) => item.id === name || item.getAttribute("name") === name) ?? null;
   }
 
   toString() {
